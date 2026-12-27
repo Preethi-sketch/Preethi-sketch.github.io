@@ -125,3 +125,27 @@ body {
   font-size: 0.9rem;
   text-align: center;
 }
+
+.featured-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  display: block;
+}
+
+.post-card h3 {
+  margin: 18px 0 6px;
+  font-size: 1.15rem;
+  color: #134e4a;
+}
+
+.post-card ul,
+.post-card ol {
+  margin: 10px 0 16px 24px;
+  color: #4a5568;
+}
+
+.post-card li {
+  margin-bottom: 6px;
+}
