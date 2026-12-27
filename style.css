@@ -6,68 +6,98 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.7;
-  color: #1f2937;
-  background: #f9fafb;
+  line-height: 1.75;
+  color: #2d3748;
+  background: #fdf8f3; /* Warm cream background */
 }
 
 .container {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 22px;
 }
 
+/* Colorful gradient header */
 .site-header {
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 28px 0;
-  margin-bottom: 32px;
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+  color: #ffffff;
+  padding: 44px 0 38px;
+  margin-bottom: 36px;
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.18);
 }
 
 .site-header h1 {
-  font-size: 1.9rem;
-  line-height: 1.3;
-  color: #111827;
+  font-size: 2.1rem;
+  line-height: 1.25;
+  color: #ffffff;
+  letter-spacing: -0.02em;
 }
 
 .site-header a {
   display: inline-block;
-  margin-bottom: 12px;
-  color: #2563eb;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fef3c7;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
+  border-radius: 999px;
+  transition: background 0.2s ease;
 }
 
 .site-header a:hover {
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.28);
+  text-decoration: none;
 }
 
 .tagline {
-  color: #4b5563;
-  margin-top: 6px;
+  color: #ccfbf1;
+  margin-top: 8px;
+  font-size: 1.05rem;
 }
 
+/* Crisp article cards with warm accent border */
 .post-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 24px 28px;
-  margin-bottom: 20px;
+  border: 1px solid #f0e6db;
+  border-left: 5px solid #d97706; /* Warm amber accent */
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(45, 55, 72, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
 }
 
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(45, 55, 72, 0.09);
+  border-left-color: #0f766e;
+}
+
+/* Pill badge for dates */
 .post-date {
-  font-size: 0.85rem;
-  color: #6b7280;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
 }
 
 .post-card h2 {
   margin: 6px 0 10px;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
+  line-height: 1.35;
 }
 
 .post-card p {
   margin-bottom: 14px;
+  color: #4a5568;
 }
 
 .post-card p:last-child {
@@ -75,19 +105,22 @@ body {
 }
 
 .post-card a {
-  color: #111827;
+  color: #134e4a;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .post-card a:hover {
-  color: #2563eb;
-  text-decoration: underline;
+  color: #d97706;
+  text-decoration: none;
 }
 
+/* Clean, matching footer */
 .site-footer {
-  margin-top: 48px;
-  padding: 24px 0;
-  border-top: 1px solid #e5e7eb;
+  margin-top: 52px;
+  padding: 26px 0;
+  background: #f5ede3;
+  border-top: 1px solid #e6d7c3;
   color: #6b7280;
   font-size: 0.9rem;
   text-align: center;
