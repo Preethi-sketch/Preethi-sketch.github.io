@@ -61,15 +61,49 @@
 
       if (!searchInput) return;
 
-      searchInput.addEventListener('input', function () {
+      // Save each card's original clean HTML so we can reset highlights safely
+      const originalHTML = Array.from(postCards).map(card => card.innerHTML);
+
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function highlightMatches(element, query) {
+        if (!query) return;
+        const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue.trim() !== '') {
+            textNodes.push(walker.currentNode);
+          }
+        }
+
+        textNodes.forEach(function (node) {
+          if (regex.test(node.nodeValue)) {
+            const span = document.createElement('span');
+            span.innerHTML = node.nodeValue.replace(regex, '<mark class="search-highlight">$1</mark>');
+            node.parentNode.replaceChild(span, node);
+          }
+        });
+      }
+
+      function runSearch(shouldHighlight) {
         const query = searchInput.value.toLowerCase().trim();
         let visibleCount = 0;
 
-        postCards.forEach(function (card) {
+        postCards.forEach(function (card, index) {
+          // Reset card back to original HTML first
+          card.innerHTML = originalHTML[index];
+
           const text = card.textContent.toLowerCase();
           if (text.includes(query)) {
             card.style.display = '';
             visibleCount++;
+            if (shouldHighlight && query !== '') {
+              highlightMatches(card, query);
+            }
           } else {
             card.style.display = 'none';
           }
@@ -77,6 +111,19 @@
 
         if (noResults) {
           noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+      }
+
+      // Filter normally while typing (clears old highlights)
+      searchInput.addEventListener('input', function () {
+        runSearch(false);
+      });
+
+      // Highlight matching words when Enter is pressed
+      searchInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          runSearch(true);
         }
       });
     });

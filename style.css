@@ -177,3 +177,11 @@ body {
 .comparison-table tr:nth-child(even) {
   background: #fdf8f3;
 }
+/* Search term highlight */
+mark.search-highlight {
+  background: #fde68a; /* Warm yellow highlight */
+  color: #134e4a;      /* Deep teal text for sharp contrast */
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
